@@ -18,10 +18,10 @@ const featuredlaunch = document.getElementById("featured-launch");
 //fetch data
 
 async function Getdata() {
-  return await (await fetch("http://science.nasa.gov/wp-json/wp/v2/apod-basic")).json();
+  return await (await fetch("https://science.nasa.gov/wp-json/wp/v2/apod-basic")).json();
 }
 async function GetdataLanches() {
-  return await (await fetch("http://lldev.thespacedevs.com/2.3.0/launches/upcoming")).json();
+  return await (await fetch("https://lldev.thespacedevs.com/2.3.0/launches/upcoming")).json();
 }
 function displayApod(data) {
   apodData.textContent = `Astronomy Picture of the Day - ${data.date}`;
@@ -235,7 +235,7 @@ async function Getinit() {
   apodLoading.classList.remove("hidden");
   apodImage.classList.add("hidden");
   const tdy = await Getdata();
-
+  displayApod(tdy[0]);
   apodImage.addEventListener(
     "load",
     function () {
